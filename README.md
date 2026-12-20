@@ -1,24 +1,49 @@
 # Are prediction-market contracts mispriced?
 
-**Question:** do Polymarket and Kalshi show a favourite-longshot bias
-(cheap contracts overpriced), and has it shrunk since the 2026 papers
-on it?
+A calibration study of **170,000+ resolved markets** on Polymarket and Kalshi. It asks two questions:
+
+1. **Replication:** do these markets show a favourite-longshot bias (cheap "longshot" contracts
+   overpriced, favourites underpriced)?
+2. **New question:** has the bias shrunk since the 2026 papers that documented it?
+
+Python (pandas, NumPy, Matplotlib) on public APIs only, with 95% event-bootstrap intervals, a
+power calculation and a primary test whose settings were fixed in advance.
+
+![Kalshi price against actual win rate](results/reliability_kalshi.png)
+*Kalshi: market price against the share of contracts that actually won, at four horizons before
+close. Dashed line = perfect calibration; bars = 95% event-bootstrap intervals.*
 
 ## Key findings
-- 170,000+ resolved markets collected (99,778 Polymarket, 73,388 Kalshi)
-- Overall, prices are well calibrated (7-day slope 1.00 Polymarket,
-  1.03 Kalshi; 1 = perfectly priced)
-- Low-volume markets show the bias (slopes 1.24 / 1.16); high-volume
-  markets show the reverse (0.88 / 0.89)
-- Kalshi contracts priced at 15p or less returned -35% before fees
-  (n = 7,499), a pricing bias rather than a tradeable edge
-- The bias has not shrunk since the papers
 
-Full write-up: `results/report.md`. Every judgement call is in
-`DECISIONS.md`.
+- **Overall, prices are well calibrated.** The 7-day calibration slope is 1.00 (0.97 to 1.03) on
+  Polymarket and 1.03 (0.99 to 1.08) on Kalshi, where 1 means perfectly priced.
+- **The average hides a split by volume.** Low-volume markets show the bias (slopes 1.24 and
+  1.16). High-volume markets show the reverse (0.88 and 0.89).
+- **Kalshi longshots lose money.** Contracts priced at 15¢ or less, 7 days before close,
+  returned −35% before fees (n = 7,499). That is a pricing bias, not a tradeable edge once fees and spreads are paid.
+- **The bias has not shrunk since the papers.** The Polymarket slope rose (+0.10, 0.03 to 0.18),
+  and the rise comes from a change in which markets exist, not from better pricing.
 
-**Note:** the data pipeline and analysis were built with an AI coding
-assistant (Claude Code) from a brief I wrote (`claude_code_prompt.md`).
+Full write-up: [`results/report.md`](results/report.md). Every table:
+[`results/tables.md`](results/tables.md). Every judgement call: [`DECISIONS.md`](DECISIONS.md).
+
+## Method in brief
+
+- **Data.** 99,778 binary Polymarket markets and 73,388 Kalshi markets, from the platforms'
+  public APIs. Random samples are seeded and drawn month by month, and every download step is
+  resumable.
+- **Measure.** For each market, the price p at 1, 7, 30 and 90 days before close. A logistic
+  regression, logit P(won) = a + b·logit(p), gives the calibration slope b. A slope of 1 is
+  perfect pricing, and a slope above 1 means longshots are overpriced and favourites underpriced.
+- **Inference.** 95% percentile bootstrap intervals from 2,000 resamples of whole events, since
+  markets in one event are correlated. A power calculation gives the smallest change in slope
+  the before/after test could detect.
+- **Checks.** `verify.py` recomputes the headline numbers by an independent route, and the
+  report lists what was and was not verified.
+
+**How this was built:** the data pipeline and analysis were written with an AI coding assistant
+(Claude Code) from a brief I wrote ([`claude_code_prompt.md`](claude_code_prompt.md)). The
+research questions, the pre-set rules and the interpretation are mine.
 
 ## What is here
 
