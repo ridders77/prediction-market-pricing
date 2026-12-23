@@ -196,7 +196,7 @@ There is no downward trend. The Polymarket "before" figure is pulled down by one
 
 At 7 days the cut-points are $6,742 and $42,998 on Polymarket and 5,773 and 25,767 contracts on
 Kalshi. On both platforms and at both horizons, thinly traded markets show a favourite-longshot
-bias and heavily traded markets show the reverse (prices not extreme enough). The overall slope
+bias and heavily traded markets show the reverse (prices too extreme). The overall slope
 of about 1 is an average of the two. The 1-day and 90-day rows are in `tables.md`; the same
 pattern appears at 1 day on Kalshi (1.15, 1.08 to 1.23, n=4,705 in the low third; 0.86, 0.80
 to 0.92, n=4,704 in the high third).

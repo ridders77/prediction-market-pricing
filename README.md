@@ -1,6 +1,7 @@
 # Are prediction-market contracts mispriced?
 
-A calibration study of **170,000+ resolved markets** on Polymarket and Kalshi. It asks two questions:
+A calibration study of Polymarket and Kalshi: **170,000+ resolved markets collected, 50,000 priced
+a week before close**. It asks two questions:
 
 1. **Replication:** do these markets show a favourite-longshot bias (cheap "longshot" contracts
    overpriced, favourites underpriced)?
@@ -22,7 +23,8 @@ close. Dashed line = perfect calibration; bars = 95% event-bootstrap intervals.*
 - **Kalshi longshots lose money.** Contracts priced at 15¢ or less, 7 days before close,
   returned −35% before fees (n = 7,499). That is a pricing bias, not a tradeable edge once fees and spreads are paid.
 - **The bias has not shrunk since the papers.** The Polymarket slope rose (+0.10, 0.03 to 0.18),
-  and the rise comes from a change in which markets exist, not from better pricing.
+  and the rise comes from a change in which markets exist, not from a change in how similar
+  markets are priced.
 
 Full write-up: [`results/report.md`](results/report.md). Every table:
 [`results/tables.md`](results/tables.md). Every judgement call: [`DECISIONS.md`](DECISIONS.md).
