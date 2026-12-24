@@ -1,5 +1,7 @@
 # Are prediction-market contracts mispriced?
 
+Write-up and a game based on the idea on my website: <https://ridders77.github.io/prediction-markets/>
+
 A calibration study of Polymarket and Kalshi: **170,000+ resolved markets collected, 50,000 priced
 a week before close**. It asks two questions:
 
